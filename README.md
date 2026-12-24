@@ -2,7 +2,7 @@
 
 İleri Veritabanı Programlama (Oracle PL/SQL) finali için etkileşimli cheatsheet.
 
-- 179 çözülmüş kod, adım adım bloklar halinde
+- 180 çözülmüş kod, adım adım bloklar halinde
 - 280 İngilizce tanım, 115 hata kodu, konu listeleri ve metro haritası
 - **Kocaayak:** İngilizce soruyu yapıştır, doğru koda götürsün ve soruya uyarlasın. Kendi bilgisayarında çalışır, soruların dışarı gitmez.
 - İstersen kendi Oracle'ına bağlanır ve tablolarını tanır
