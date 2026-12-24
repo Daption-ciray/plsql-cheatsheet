@@ -131,7 +131,7 @@ Sırayla sorar:
 
 Sonda `employees 107 107` satırını görüyorsan tamam. `Cannot create SPOOL file` uyarısı zararsız.
 
-**f)** Cheatsheet'te sağ üstteki şema düğmesinden **Tablolar ve bağlantı** penceresini aç: kullanıcı `hr`, şifre 2. sorudaki şifre, service `FREEPDB1`. Düğmede **"HR şeması"** yazınca bağlısın.
+**f)** Cheatsheet'te üstteki **Tablolar ve bağlantı** düğmesine bas: kullanıcı `hr`, şifre 2. sorudaki şifre, service `FREEPDB1`, sonra **Bağlan ve oku**. Üstte "Standart HR" yerine **"HR şeması"** yazınca bağlısın.
 
 Bilgisayarı yeniden başlatınca Oracle kendiliğinden açılmaz:
 
