@@ -5,6 +5,7 @@
 - 180 çözülmüş kod, adım adım bloklar halinde
 - 280 İngilizce tanım, 115 hata kodu, konu listeleri ve metro haritası
 - **Kocaayak:** İngilizce soruyu yapıştır, doğru koda götürsün ve soruya uyarlasın. Kendi bilgisayarında çalışır, soruların dışarı gitmez.
+- **Kocaayak'a söyle:** Çıkan kodu İngilizce talimatla değiştir, örneğin `Use FIRST and NEXT instead of COUNT`. Altında o koda uygun hazır öneriler de çıkar.
 - İstersen kendi Oracle'ına bağlanır ve tablolarını tanır
 
 ## Ne kurmam lazım?
