@@ -1,0 +1,16 @@
+# Bu dosyayı ortam.conf adıyla kopyala, kendine göre değiştir. ortam.conf GitHub'a gitmez.
+
+# SQL notebook'larının klasörü. Boşsa IDE açılmaz.
+NOTEBOOKS="$HOME/Documents/plsql-notebooks"
+
+# Açılışta gelecek dosya (isteğe bağlı)
+NOTEBOOK="$NOTEBOOKS/calisma.sqlnb"
+
+# /Applications içindeki adı: "Antigravity IDE" ya da "Visual Studio Code"
+IDE_APP="Visual Studio Code"
+
+# IDE'de kayıtlı Oracle bağlantının adı (sadece hatırlatma için)
+BAGLANTI="hr"
+
+# Oracle container'ının adı
+KUTU=oracle-26ai

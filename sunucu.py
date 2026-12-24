@@ -14,8 +14,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get('CS_PORT', 8777))
 LLM_PORT = int(os.environ.get('CS_LLM_PORT', 8778))
-MODEL = os.environ.get('CS_MODEL', os.path.expanduser(
-    '~/Library/Application Support/Antigravity IDE/HR-Local-Completion/model.gguf'))
+MODELS = [os.path.join(HERE, 'model.gguf'), os.path.expanduser(
+    '~/Library/Application Support/Antigravity IDE/HR-Local-Completion/model.gguf')]
+MODEL = os.environ.get('CS_MODEL') or next((p for p in MODELS if os.path.exists(p)), MODELS[0])
 LLAMA = shutil.which('llama-server') or '/opt/homebrew/bin/llama-server'
 DOCKER = shutil.which('docker') or '/usr/local/bin/docker'
 CONTAINER = os.environ.get('CS_CONTAINER')
@@ -134,7 +135,8 @@ def parse_schema(text, user):
 def start_llm():
     global llm
     if not os.path.exists(MODEL) or not os.path.exists(LLAMA):
-        print('Qwen bulunamadı, sayfa onsuz çalışacak:', MODEL)
+        eksik = 'llama-server' if not os.path.exists(LLAMA) else MODEL
+        print('Kocaayak kurulu değil, sayfa onsuz çalışacak. Bulunamadı:', eksik)
         return
     log = open(os.devnull, 'w')
     llm = subprocess.Popen([LLAMA, '-m', MODEL, '--host', '127.0.0.1', '--port', str(LLM_PORT), '--offline',
@@ -240,7 +242,8 @@ if __name__ == '__main__':
     threading.Thread(target=auto_connect, daemon=True).start()
     atexit.register(stop_llm)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    signal.signal(signal.SIGHUP, lambda *_: sys.exit(0))
+    if hasattr(signal, 'SIGHUP'):   # Windows'ta yok
+        signal.signal(signal.SIGHUP, lambda *_: sys.exit(0))
     print(f'Cheatsheet hazır: http://127.0.0.1:{PORT}')
     print('Bu pencereyi kapatma. Bitirmek için Ctrl+C.')
     try:
