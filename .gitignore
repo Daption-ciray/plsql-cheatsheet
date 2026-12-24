@@ -3,3 +3,4 @@ __pycache__/
 *.gguf
 .env
 ortam.conf
+arkadaslar/

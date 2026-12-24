@@ -186,6 +186,13 @@ class H(BaseHTTPRequestHandler):
         if self.path in ('/', '/cheatsheet.html'):
             with open(os.path.join(HERE, 'cheatsheet.html'), 'rb') as f:
                 return self.send(200, f.read(), 'text/html; charset=utf-8')
+        # arkadaşların notları: ayrı sayfa, içerik arkadaslar/ klasöründe (repoda yok)
+        yol = self.path.split('?')[0]
+        if yol == '/arkadaslar.html' or re.fullmatch(r'/arkadaslar/[a-z0-9-]+\.js', yol):
+            dosya = os.path.join(HERE, *yol[1:].split('/'))
+            if os.path.isfile(dosya):
+                with open(dosya, 'rb') as f:
+                    return self.send(200, f.read(), ('text/html' if yol.endswith('html') else 'text/javascript') + '; charset=utf-8')
         if self.path == '/api/status':
             return self.send(200, {'llm': llm_state(), 'db': bool(db['cred'])})
         self.send(404, {'error': 'yok'})

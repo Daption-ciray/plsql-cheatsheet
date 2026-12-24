@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notlar</title>
+<style>
+:root{--ink:#2A1545;--pink:#FF9CC8;--pink2:#FFB3D6;--soft:#5B4776;--c:#8FE3E0;--body:"Avenir Next",Avenir,"Segoe UI",sans-serif;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--pink)}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.45 var(--body);background:radial-gradient(circle 330px at 9% 96vh,var(--pink2) 99.5%,transparent) fixed,radial-gradient(circle 470px at 101% -20px,var(--pink2) 99.5%,transparent) fixed,var(--pink)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:0;box-shadow:0 0 0 7px var(--ink)}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1{font:900 35px/1.1 var(--body);letter-spacing:-.5px}h2{font:800 25px/1.2 var(--body)}
+.btn{display:inline-flex;align-items:center;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);min-height:44px;padding:0 16px;font-weight:700;text-decoration:none;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn.main{background:var(--ink);color:#fff}.btn[aria-current]{background:var(--c)}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px 32px;padding:22px 28px 60px;max-width:1500px;margin:auto}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+aside{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:18px;max-height:calc(100vh - 30px);overflow:auto;padding:7px;margin:-7px}
+#q{width:100%;border:3px solid var(--ink);border-radius:15px;background:#fff;min-height:50px;padding:0 14px}
+#q::placeholder{color:var(--soft)}
+#secs{display:flex;flex-direction:column;gap:6px}
+#secs button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;border:3px solid var(--ink);border-radius:14px;background:#fff;min-height:44px;padding:4px 13px;font-weight:700;line-height:1.25}
+#secs button[aria-current]{background:var(--c)}#secs span{font-size:14px;font-variant-numeric:tabular-nums}
+main{min-width:0}.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:12px;min-height:44px}
+#list{display:flex;flex-direction:column;gap:9px}
+details,.def{background:#fff;border:3px solid var(--ink);border-radius:16px;scroll-margin-top:14px}
+details{overflow:hidden}.def{padding:10px 15px}
+summary{display:flex;gap:11px;align-items:center;min-height:46px;padding:7px 14px;font-weight:700;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary:hover{background:#FFE3F0}summary:focus-visible{outline-offset:-4px;box-shadow:none;outline-color:var(--ink)}
+details[open]>summary{background:var(--c);border-bottom:3px solid var(--ink)}
+summary .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.no{flex:none;font:700 13.5px/1.3 var(--mono);min-width:44px}
+.tag{flex:none;font-size:14px;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:0 9px;background:#fff}.tag.hot{background:#FFF04D}
+.bd{padding:12px 15px 14px}.info{display:grid;gap:7px;margin-bottom:12px;max-width:88ch}.info strong{margin-right:5px}
+pre{margin:0;font:13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}pre b{font-weight:700}pre i{font-style:normal;color:#5A1230}
+.codebar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.prose{white-space:pre-line;max-width:80ch}.guide{overflow-x:auto}.guide pre{white-space:pre;overflow-wrap:normal}
+.def h3{font:800 17px/1.3 var(--body)}.def h3 small{font-size:15px;font-weight:600;color:var(--soft)}.def p{max-width:88ch}
+.ref{border:2px solid var(--ink);border-radius:8px;background:var(--c);padding:0 5px;font:700 13px/1.25 var(--mono)}
+.empty{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:18px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;border-radius:99px;padding:10px 20px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);padding:16px 14px 50px}aside{position:static;max-height:none}#secs{flex-direction:row;flex-wrap:wrap}#secs button{width:auto}h1{font-size:28px}.no{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><h1 id="h"></h1><nav class="row" id="nav" aria-label="Sayfalar"></nav></header>
+  <aside id="side"><input id="q" type="search" autocomplete="off" aria-label="Bu notlarda ara" placeholder="Bu notlarda ara"><nav id="secs" aria-label="Bölümler"></nav></aside>
+  <main><div class="bar"><h2 id="st"></h2><button class="btn" id="all"></button></div><div id="list"></div></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="arkadaslar/liste.js"></script>
+<script>
+const $=i=>document.getElementById(i),ARK=window.ARK||[],me=ARK.find(a=>a.id===new URLSearchParams(location.search).get('kim'))||ARK[0];
+const TR={'ı':'i','İ':'i','ğ':'g','ü':'u','ş':'s','ö':'o','ç':'c'};
+const norm=s=>(s||'').toLowerCase().replace(/[ıİğüşöç]/g,c=>TR[c]).replace(/i̇/g,'i');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW=/\b(CREATE|OR|REPLACE|PROCEDURE|FUNCTION|PACKAGE|BODY|TRIGGER|IS|AS|BEGIN|END|DECLARE|EXCEPTION|WHEN|THEN|IF|ELSIF|ELSE|CASE|LOOP|FOR|WHILE|EXIT|IN|OUT|RETURN|CURSOR|OPEN|FETCH|CLOSE|INTO|SELECT|FROM|WHERE|JOIN|LEFT|RIGHT|FULL|ON|AND|NOT|NULL|ORDER|GROUP|HAVING|BY|INSERT|VALUES|UPDATE|SET|DELETE|MERGE|USING|COMMIT|ROLLBACK|RAISE|TYPE|RECORD|TABLE|VIEW|DROP|ALTER|OF|INDEX|EACH|ROW|BEFORE|AFTER|INSTEAD|CONSTANT|DEFAULT|PRAGMA|BULK|COLLECT|FORALL|EXECUTE|IMMEDIATE|CURRENT|OTHERS|DISTINCT|BETWEEN|REVERSE|UNION|INTERSECT|MINUS)\b/gi;
+const hl=s=>s.split(/(\/\*[\s\S]*?\*\/|'(?:[^']|'')*'|--.*$)/gm).map((p,i)=>i%2?`<i>${esc(p)}</i>`:esc(p).replace(KW,'<b>$1</b>')).join('');
+let S=[],ALL=[],byNo={},sec=0,shown=[],tt;
+const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,1600)};
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('Kopyalandı')}
+// metindeki [P1] gibi numaralar o nota götürür
+const refs=s=>esc(s).replace(/\[([A-Z]\d+)\]/g,(m,n)=>byNo[n]?`<button class="ref" data-ref="${n}">${n}</button>`:m);
+const AD={'NE YAPAR':'Ne yapar','ANAHTAR':'Anahtar kelimeler','ÖRNEK SORU':'Örnek soru','DEĞİŞECEK':'Değişecek','TUZAK':'Tuzak','SORU':'Soru','KISA':'Kısa cevap'};
+function body(it){
+  let h='';
+  if(it.i?.length)h+='<div class="info">'+it.i.map(([k,v])=>`<p>${k?`<strong>${AD[k]||esc(k)}:</strong>`:''}${refs(v)}</p>`).join('')+'</div>';
+  if(it.g!=null)h+=`<div class="guide"><pre>${refs(it.g)}</pre></div>`;
+  if(it.c!=null)h+=`<div class="codebar"><button class="btn main" data-copy="${it.id}">${it.m?'Cevabı':'Kodu'} kopyala</button></div>`+(it.m?`<div class="prose">${esc(it.c.replace(/^\/\*\n?|\n?\*\/$/g,'')).replace(/\n(?=[a-z(])/g,' ')}</div>`:`<pre>${hl(it.c)}</pre>`);
+  return h;
+}
+function card(it,q){
+  const where=q?`<span class="tag">${esc(it.sn)}</span>`:'';
+  if(it.x!=null){const d=document.createElement('article');d.className='def';d.id='n'+it.id;d.innerHTML=`<h3>${it.n?`<span class="no">${esc(it.n)}</span> `:''}${esc(it.t)}${it.tr&&it.tr!==it.t?` <small>${esc(it.tr)}</small>`:''} ${where}</h3><p>${refs(it.x)}</p>`;return d}
+  const d=document.createElement('details');d.id='n'+it.id;
+  d.innerHTML=`<summary>${it.n?`<span class="no">${esc(it.n)}</span>`:''}<span class="t">${esc(it.t)}</span>${it.s?`<span class="tag hot">${it.s==='SIK'?'Sık':'En sık'}</span>`:''}${it.k==='Örnek'?'<span class="tag">Örnek</span>':''}${where}</summary><div class="bd"></div>`;
+  d.addEventListener('toggle',()=>{const b=d.lastChild;if(d.open&&!b.firstChild)b.innerHTML=body(it);allBtn()});
+  if(it.g!=null&&!q)d.open=true;
+  return d;
+}
+const yakin=b=>{const a=$('side'),x=a.getBoundingClientRect(),y=b.getBoundingClientRect();if(y.bottom>x.bottom-8)a.scrollTop+=y.bottom-x.bottom+12;else if(y.top<x.top)a.scrollTop-=x.top-y.top+12};
+const ds=()=>[...$('list').querySelectorAll('details')];
+function allBtn(){const a=ds();$('all').hidden=a.length<2;$('all').textContent=a.length&&a.every(d=>d.open)?'Hepsini kapat':'Hepsini aç'}
+function draw(items,title,q){
+  shown=items;$('st').textContent=title;const f=document.createDocumentFragment();let g='';
+  for(const it of items){if(!q&&it.a&&it.a!==g){g=it.a;const h=document.createElement('h3');h.textContent=g;h.style.cssText='font:800 18px/1.2 var(--body);margin:10px 0 0';f.append(h)}f.append(card(it,q))}
+  $('list').replaceChildren(f);
+  if(!items.length)$('list').innerHTML='<p class="empty">Bu notlarda bulunamadı. Daha kısa ya da İngilizce bir kelime dene.</p>';
+  $('secs').querySelectorAll('button').forEach((b,i)=>!q&&i===sec?(b.setAttribute('aria-current','true'),yakin(b)):b.removeAttribute('aria-current'));allBtn();
+}
+const STOP=new Set('a an the of to and or in on for with is are that this it its by as be from ve bir bu ile icin da de write create'.split(' '));
+function search(v){
+  const w=[...new Set(norm(v).split(/[^a-z0-9_%@.-]+/).map(x=>x.replace(/^[.-]+|[.-]+$/g,'')).filter(Boolean))];let k=w.filter(x=>!STOP.has(x)&&x.length>1);if(!k.length)k=w;
+  if(!k.length)return[];
+  const df=k.map(x=>Math.log(1+ALL.length/(1+ALL.filter(i=>i.z.includes(x)).length)));
+  const r=ALL.map(i=>{let s=0,n=0;k.forEach((x,j)=>{if(!i.z.includes(x))return;n++;s+=df[j]*(norm(i.n)===x?30:i.zt.includes(x)?5:i.zi.includes(x)?3:1)});return{i,s,n}})
+    .filter(r=>r.n).sort((a,b)=>b.s-a.s),tam=r.filter(r=>k.length>4?r.n>=k.length*.4:r.n===k.length);
+  return(tam.length?tam:r).slice(0,60).map(r=>r.i);
+}
+function route(){
+  const m=/^#(\d+)(?:\.(\d+))?$/.exec(location.hash);sec=m&&S[m[1]]?+m[1]:0;$('q').value='';draw(S[sec].items,S[sec].t);
+  const it=m&&m[2]&&S[sec].items[m[2]];if(it){const d=$('n'+it.id);if('open'in d)d.open=true;d.scrollIntoView();(d.querySelector('summary')||d).focus?.()}else if(m)scrollTo(0,0);
+}
+const go=h=>{if(location.hash===h)route();else location.hash=h};
+function start(){
+  S=window.NOTLAR;S.forEach((s,a)=>s.items.forEach((it,b)=>{it.id=a+'-'+b;it.h=`#${a}.${b}`;it.sn=s.t;if(it.n&&!byNo[it.n])byNo[it.n]=it;it.zt=norm(it.n+' '+it.t+' '+(it.tr||''));it.zi=norm((it.i||[]).map(x=>x[1]).join(' ')+' '+(it.x||''));it.z=it.zt+' '+it.zi+' '+norm((it.c||'')+' '+(it.g||'')+' '+s.t+' '+(it.a||''));ALL.push(it)}));
+  $('secs').innerHTML=S.map((s,i)=>`<button data-s="${i}">${esc(s.t)}<span>${s.items.length}</span></button>`).join('');
+  $('secs').onclick=e=>{const b=e.target.closest('button');if(b)go('#'+b.dataset.s)};
+  let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const v=$('q').value.trim();if(innerWidth>900&&scrollY>90)scrollTo(0,0);if(!v)return draw(S[sec].items,S[sec].t);const r=search(v);draw(r,r.length===60?'İlk 60 sonuç':r.length+' sonuç',true)},90)};
+  $('all').onclick=()=>{const a=ds(),o=!a.every(d=>d.open);a.forEach(d=>d.open=o)};
+  $('list').onclick=e=>{const c=e.target.closest('[data-copy]'),r=e.target.closest('[data-ref]');if(c)copy(ALL.find(i=>i.id===c.dataset.copy).c);if(r)go(byNo[r.dataset.ref].h)};
+  addEventListener('hashchange',route);
+  addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('q').focus()}});
+  route();
+}
+$('nav').innerHTML='<a class="btn" href="cheatsheet.html" target="kod-yaratiklari">Kod yaratıkları</a>'+ARK.map(a=>`<a class="btn" href="arkadaslar.html?kim=${a.id}"${a===me?' aria-current="page"':''}>${esc(a.ad)}</a>`).join('');
+if(me){
+  $('h').textContent=me.ad;document.title=me.ad+' notları';document.documentElement.style.setProperty('--c',me.renk);
+  const s=document.createElement('script');s.src=`arkadaslar/${me.id}.js`;s.onload=start;s.onerror=()=>none(me.id+'.js dosyası arkadaslar klasöründe yok.');document.body.append(s);
+}else none('Henüz not eklenmemiş. Notlar arkadaslar klasöründen okunur.');
+function none(m){$('h').textContent=me?me.ad:'Notlar';$('side').hidden=$('all').hidden=true;$('list').innerHTML=`<p class="empty">${m}</p>`}
+</script>
+</body>
+</html>
