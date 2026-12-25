@@ -138,9 +138,13 @@ def start_llm():
         eksik = 'llama-server' if not os.path.exists(LLAMA) else MODEL
         print('Kocaayak kurulu değil, sayfa onsuz çalışacak. Bulunamadı:', eksik)
         return
+    # 0: soruyu okur, 1: kod yazar, 2: IDE'deki tamamlama eklentisine açık. -kvu ile üçü aynı belleği paylaşır.
+    yardim = subprocess.run([LLAMA, '--help'], capture_output=True, text=True, errors='ignore').stdout
+    # Boş yerler silinmesin: silinirse sonraki soru 1 yerine 13 saniye sürüyor.
+    yer = ['-np', '3', '-kvu', '--no-cache-idle-slots'] if '--no-cache-idle-slots' in yardim else ['-np', '2']
     log = open(os.devnull, 'w')
     llm = subprocess.Popen([LLAMA, '-m', MODEL, '--host', '127.0.0.1', '--port', str(LLM_PORT), '--offline',
-                            '--no-webui', '-c', '14336', '-np', '2', '-t', '4'], stdout=log, stderr=log)
+                            '--no-webui', '-c', '14336', *yer, '-t', '4'], stdout=log, stderr=log)
 
 
 def stop_llm(*_):
