@@ -38,7 +38,7 @@ aside{display:flex;flex-direction:column;gap:14px;align-self:start;position:stic
 .hit{display:flex;gap:11px;align-items:center;text-align:left;border:3px solid var(--ink);border-radius:15px;background:#fff;padding:7px 12px;min-height:48px;width:100%}
 .hit[aria-pressed=true]{background:var(--c)}.hit .dot{flex:none;width:20px;height:20px;border-radius:7px;border:3px solid var(--ink);background:var(--c,#fff)}
 .hit strong{display:block;line-height:1.25}.hit small{font-size:14px;display:block;line-height:1.3}
-#adapt{width:100%;min-height:50px;background:#FFF04D}
+#kk{flex-wrap:nowrap}#adapt{flex:1;min-height:56px;background:#FFF04D}#wrench{width:76px;padding:0;display:grid;place-items:center;background:#C3D2EA}#wrench svg{transition:transform .15s}#wrench:hover svg{transform:rotate(-18deg)}
 #steps{display:flex;flex-direction:column;gap:7px}
 #steps li{display:flex;background:var(--c);border:3px solid var(--ink);border-radius:15px;overflow:hidden}
 #steps .go{flex:1;display:flex;gap:11px;align-items:center;border:0;background:none;text-align:left;padding:7px 11px;font-weight:700;line-height:1.25;min-height:44px}
@@ -72,7 +72,7 @@ pre{margin:0;font:400 13.5px/1.52 var(--mono);min-width:0;white-space:pre-wrap;o
 #busy{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:7px 8px 7px 20px;display:flex;gap:14px;align-items:center;font-weight:700;z-index:9}
 #busy button{border:0;border-radius:99px;background:#fff;color:var(--ink);min-height:36px;padding:0 15px;font-weight:700}
 #full{margin-bottom:12px}#full .row,.fl{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.fl{margin-bottom:12px}.fl:has(>strong:only-child){display:none}#full .row button,.fl button{border:3px solid var(--ink);border-radius:12px;background:var(--c);min-height:38px;padding:0 11px;font-weight:700;font-size:14px}#full button[aria-expanded=true]{background:var(--ink);color:#fff}#full .lst{margin-top:9px}
-.bfb{display:inline-flex;align-items:center;justify-content:center;gap:9px}.bfb .bf{flex:none;margin:-3px 0}.bfb:hover:not(:disabled) .bf{transform:rotate(-7deg)}.bfb:disabled .bf{filter:grayscale(1);opacity:.6}.bf{transition:transform .12s}#bfbusy{display:none;line-height:0}.bf-on #bfbusy{display:block;margin-left:-10px;animation:bfwalk .7s ease-in-out infinite alternate}@keyframes bfwalk{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#qwen{display:inline-flex;align-items:center;padding:2px 10px}#qwen.off .bf{filter:grayscale(1);opacity:.55}.pick{margin-left:auto;line-height:0}.badge .bf{vertical-align:-5px;margin-right:6px}.bfb{display:inline-flex;align-items:center;justify-content:center;gap:9px}.bfb .bf{flex:none;margin:-3px 0}.bfb:hover:not(:disabled) .bf{transform:rotate(-7deg)}.bfb:disabled .bf{filter:grayscale(1);opacity:.6}.bf{transition:transform .12s}#bfbusy{display:none;line-height:0}.bf-on #bfbusy{display:block;margin-left:-10px;animation:bfwalk .7s ease-in-out infinite alternate}@keyframes bfwalk{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:99px;padding:8px 20px;font-weight:700;z-index:99}
 .spin{transform-box:fill-box;transform-origin:center}#busy~* .k-loop .spin{animation:none}
 dialog{border:3px solid var(--ink);border-radius:26px;padding:22px;background:#FFF4F9;color:var(--ink);max-width:min(1580px,96vw);max-height:92vh;width:max-content;overflow:auto}
@@ -87,6 +87,10 @@ dialog>header{display:flex;justify-content:space-between;align-items:center;gap:
 .st .o{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid var(--ink);transition:transform .12s}
 .st .lb{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:14px;line-height:18px;padding:2px 6px;border-radius:7px}
 .up .lb{bottom:14px}.dn .lb{top:14px}.st:hover .o,.st:focus-visible .o{transform:scale(1.35);background:#FFF04D}.st:hover .lb,.st:focus-visible .lb{background:var(--ink);color:#fff;z-index:3}.st:focus-visible{outline:0;box-shadow:none}
+#repair{height:92vh}.rp{display:grid;grid-template-columns:1fr 1fr;gap:20px}.rp>*{min-width:0}#rpf{display:flex;flex-direction:column;gap:8px}#rpf label,.rph strong{font-weight:700}.rph{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;margin-bottom:8px}
+#rpf label:first-child{min-height:44px;display:flex;align-items:center}#rpin,#rperr{width:100%;border:3px solid var(--ink);border-radius:15px;background:#fff;padding:12px;font:400 13.5px/1.52 var(--mono);tab-size:2}#rpin{height:calc(92vh - 370px);min-height:220px;resize:vertical}#rperr{height:66px;resize:vertical}#rpgo{min-height:56px;background:#FFF04D}#rpgo.run .bf{animation:bfwalk .7s ease-in-out infinite alternate}
+#rpnote{font-weight:700;margin-bottom:8px}#rpout{background:#fff;border:3px solid var(--ink);border-radius:15px;padding:12px 0;min-height:220px}#rpout pre{padding:0 12px}#rpout pre.new{background:#FFF04D}#rpout pre.old{background:#FFD9D9;text-decoration:line-through;user-select:none;-webkit-user-select:none}#rpwarn{margin-top:12px}
+@media(max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}#rpin{height:260px}}
 #errq{width:100%;border:3px solid var(--ink);border-radius:15px;background:#fff;padding:11px;min-height:74px;font:400 14px/1.5 var(--mono)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:14px}
 .err,.tb,.card{border:3px solid var(--ink);border-radius:17px;background:#fff;padding:12px 15px}.err h3{font:800 18px var(--round)}.err .en{font-size:14px;color:var(--soft)}.err .fix{font-weight:700;margin-top:4px}
@@ -110,13 +114,13 @@ dialog>header{display:flex;justify-content:space-between;align-items:center;gap:
 <body>
 <div class="app">
   <header class="top"><h1>Kod yaratıkları</h1>
-    <div class="chips"><span id="qwen" class="chip off" role="status">Kocaayak kapalı</span><span id="dbchip" class="chip off">Standart HR</span></div>
+    <div class="chips"><span id="qwen" class="chip off" role="status"></span><span id="dbchip" class="chip off">Standart HR</span></div>
     <nav class="tools"><button class="tool" data-open="map">Harita</button><button class="tool" data-open="lists">Listeler</button><button class="tool" data-open="errors">Hata çöz</button><button class="tool" data-open="tables">Tablolar ve bağlantı</button><span id="ark" class="tools"></span></nav></header>
   <aside>
     <div class="tabs">Soru<div id="tabs"></div></div>
     <div class="ask-box"><textarea id="q" aria-label="Soru" spellcheck="false"></textarea><div class="row"><button id="go" class="btn main grow">Bul</button><button id="clear" class="btn">Temizle</button></div></div>
     <div id="left-code" style="display:contents">
-      <div id="hits"></div><button id="adapt" class="btn" hidden></button><ol id="steps"></ol>
+      <div id="hits"></div><div class="row" id="kk"><button id="adapt" class="btn"></button><button id="wrench" class="btn" aria-label="Kodumu düzelt" title="Kodumu düzelt"></button></div><ol id="steps"></ol>
       <div class="shelf"><p>Kime ihtiyacın var?</p><div id="shelf"></div></div>
     </div>
   </aside>
@@ -127,22 +131,25 @@ dialog>header{display:flex;justify-content:space-between;align-items:center;gap:
         <div class="bar"><div><h2 id="ttl"></h2><span id="badge" class="badge"></span></div><div class="row"><button id="undo" class="btn">Öncekine dön</button><button id="mode" class="btn">Kodu düzenle</button><button id="copy" class="btn main">Kodu kopyala</button></div></div>
         <div id="trap" class="note"><strong>Tuzak:</strong> <span></span></div>
         <div id="full" hidden></div>
-        <div id="reqs" class="note"><strong>Soruda istenenler (Kocaayak’a göre, kâğıtla karşılaştır):</strong><ol></ol></div>
+        <div id="reqs" class="note"><strong>Soruda istenenler (kâğıtla karşılaştır):</strong><ol></ol></div>
         <div id="over" class="note"><strong>Üzerine yazar:</strong> <span></span></div>
-        <div id="warn" class="note" role="status"><strong>Şunlara bak:</strong><ul></ul><button id="fixwarn" class="btn">Kocaayak düzeltsin</button></div>
-        <form id="tell" class="note"><label for="say">Kocaayak’a söyle, kodu değiştirsin</label><div class="row"><input id="say" autocomplete="off" placeholder="Also print the hire date"><button id="saygo" class="btn"></button></div><p id="sayh">Bu kod için öneriler, basınca uygular:</p><div id="sayq" class="row"></div><p id="told"></p></form>
+        <div id="warn" class="note" role="status"><strong>Şunlara bak:</strong><ul></ul><button id="fixwarn" class="btn"></button></div>
+        <form id="tell" class="note"><label for="say">Kodda ne değişsin?</label><div class="row"><input id="say" autocomplete="off" placeholder="Also print the hire date"><button id="saygo" class="btn"></button></div><p id="sayh">Bu kod için öneriler, basınca uygular:</p><div id="sayq" class="row"></div><p id="told"></p></form>
         <section id="setup" class="sec" style="margin:0 0 14px"><header>Önce bunu çalıştır (tablo yoksa)</header><div class="bd"></div></section>
         <div id="code"></div>
         <section id="test" class="sec"><header>Denemek için<button id="copytest" class="btn">Test kodunu kopyala</button></header><div class="bd"></div></section>
       </div>
     </section>
-    <section id="defs" hidden><div class="row" style="margin-bottom:12px"><button id="defask" class="btn main">Kocaayak’a sor</button></div><div id="defans" class="note" hidden><p></p><button id="defcopy" class="btn">Cevabı kopyala</button></div><div id="deflist"></div></section>
+    <section id="defs" hidden><div class="row" style="margin-bottom:12px"><button id="defask" class="btn main"></button></div><div id="defans" class="note" hidden><p></p><button id="defcopy" class="btn">Cevabı kopyala</button></div><div id="deflist"></div></section>
   </main>
 </div>
 <div id="busy" role="status" hidden><i id="bfbusy"></i><span></span><button id="stop">Durdur</button></div><div id="toast" role="status" hidden></div>
 <dialog id="map" class="wide" aria-label="Harita"><header><h2>Soru ne istiyor? İlk “evet” dediğin hatta bin</h2><button class="btn x">Kapat</button></header><div class="scroll"><div id="metro"></div></div></dialog>
 <dialog id="lists" class="wide" aria-label="Listeler"><header><h2>Listeler</h2><button class="btn x">Kapat</button></header><input id="listq" aria-label="Listelerde ara" placeholder="Ara, örneğin ZERO_DIVIDE ya da %NOTFOUND"><div id="listnav"></div><div id="listbody"></div></dialog>
-<dialog id="errors" class="wide" aria-label="Hata çöz"><header><h2>Hata çöz</h2><button class="btn x">Kapat</button></header><textarea id="errq" aria-label="Hata mesajı" placeholder="Oracle’ın hata mesajını yapıştır, örneğin ORA-01422"></textarea><div class="row" style="margin-top:8px"><button id="fix" class="btn main">Kocaayak açık sorudaki kodu düzeltsin</button></div><div id="errlist" class="grid"></div></dialog>
+<dialog id="errors" class="wide" aria-label="Hata çöz"><header><h2>Hata çöz</h2><button class="btn x">Kapat</button></header><textarea id="errq" aria-label="Hata mesajı" placeholder="Oracle’ın hata mesajını yapıştır, örneğin ORA-01422"></textarea><div class="row" style="margin-top:8px"><button id="fix" class="btn main"></button></div><div id="errlist" class="grid"></div></dialog>
+<dialog id="repair" class="wide" aria-label="Kodumu düzelt"><header><h2>Kodumu düzelt</h2><button class="btn x">Kapat</button></header><div class="rp">
+<form id="rpf"><label for="rpin">Senin kodun</label><textarea id="rpin" spellcheck="false" placeholder="Kodunu buraya yapıştır"></textarea><label for="rperr">Oracle’ın verdiği hata (varsa)</label><textarea id="rperr" spellcheck="false" placeholder="ORA-06550: line 5, column 3: ..."></textarea><button id="rpgo" class="btn"></button></form>
+<div><div class="rph"><strong>Düzeltilmiş hali</strong><button id="rpcopy" class="btn main">Kodu kopyala</button></div><p id="rpnote" role="status"></p><div id="rpout"></div><div id="rpwarn" class="note"><strong>Şunlara bak:</strong><ul></ul></div></div></div></dialog>
 <dialog id="tables" class="wide" aria-label="Tablolar"><header><h2>Tablolar ve bağlantı</h2><button class="btn x">Kapat</button></header><p id="dbstate" style="font-weight:700"></p>
 <form id="dbform" autocomplete="off"><label>Kullanıcı<input name="user" value="hr" required></label><label>Şifre<input name="pw" type="password" autocomplete="off" required></label><label>Service<input name="svc" value="FREEPDB1" required></label><button class="btn main">Bağlan ve oku</button><button type="button" id="dbre" class="btn">Yenile</button></form><p id="dboff" hidden>Bağlanmak için sayfayı Baslat.command ile aç.</p><p id="dberr" role="alert"></p><div id="tablist" class="grid"></div><ul id="objs"></ul></dialog>
 <dialog id="topics" aria-label="Konu"><header><h2></h2><button class="btn x">Kapat</button></header><div id="topicfull" class="fl"></div><div id="topiclist"></div></dialog>
@@ -291,11 +298,38 @@ const unmet=(told,code)=>(told||[]).filter((s,i)=>{const d=dirOf(s);return d&&!d
 const suggest=(code,told)=>{const u=upCode(code);return DIRS.filter(d=>d.when(u)&&!d.ok(u)&&!(told||[]).some(s=>dirOf(s)===d)).slice(0,6)};
 const dirEn=s=>{const d=dirOf(s);return d?(d.tr===s?'':s+'\n')+d.en:s};
 const editBody=(s,code,test,q,told,say)=>({messages:[{role:'system',content:GEN_SYS(s)},{role:'user',content:(q?`QUESTION:\n${q}\n\n`:'')+`CURRENT CODE:\n${enOnly(code)}${test?'\n--#TEST\n'+enOnly(test):''}\n\n`+(told.length?`The student already asked for these changes, keep them:\n${told.map(x=>'- '+(dirOf(x)?dirOf(x).en.split('\n')[0]:x)).join('\n')}\n\n`:'')+`NEW INSTRUCTION of the student:\n${dirEn(say)}\n\nRewrite the CURRENT CODE so that it follows the NEW INSTRUCTION. The instruction is more important than the style of the current code. Declare every new variable, keep the start value (:= 0) of every counter, and remove the variables that are no longer used. Keep everything else the same: names, tables, printed text and checks. Do not write the REQUIREMENTS list. Output only one sql code block with the whole program${test?' and the --#TEST part':''}.`}],temperature:0,max_tokens:1100,id_slot:1,cache_prompt:true,stream:true});
-const HINT=[[/^IF EXISTS/,'PL/SQL has no IF EXISTS (SELECT ...) and no IF NOT EXISTS (SELECT ...). Declare v_count NUMBER, write SELECT COUNT(*) INTO v_count FROM ... WHERE ...; and then IF v_count = 0 THEN.'],[/^ELSEIF değil/,'PL/SQL has no ELSEIF and no ELSE IF. Write ELSIF.'],[/^LOOP ve END LOOP/,'The number of LOOP and END LOOP; is not equal. Close every loop with END LOOP;'],[/^IF ve END IF/,'The number of IF and END IF; is not equal. Close every IF with END IF; and write ELSIF for more conditions.'],[/^AFTER trigger :NEW/,'An AFTER trigger cannot change :NEW. Make it a BEFORE trigger.'],[/^FETCH yapmadan/,'%NOTFOUND is tested before the first FETCH. Write FETCH first, then EXIT WHEN cursor%NOTFOUND.'],[/^(\w+) sayacının başlangıç/,'The counter $1 is declared without a start value, so $1 + 1 stays NULL. Declare it with := 0.'],...DIRS.map(d=>[new RegExp('^Direktifin tam uygulanmamış: '+d.tr),d.en]),[/^(\w+) dizisinin anahtarı/,'The keys of the collection $1 are not 1, 2, 3, so a loop from 1 to COUNT fails with NO_DATA_FOUND. '+DIRS[0].en],[/^([\w, ]+) SELECT INTO ile alınıyor/,'These variables are filled by SELECT INTO but never used: $1. If the question asks to print them, add DBMS_OUTPUT.PUT_LINE for them right after the SELECT.'],[/^Soru (\w+) istiyor, bu kod/,'The question asks for a $1. Rewrite the program as CREATE OR REPLACE $1 with the name and parameters from the question, and use the parameters instead of substitution variables (&).'],[/^(\w+) tablosunda (\w+) kolonu yok\. O kolon şurada: ([\w, ]+)\./,'Table $1 has no column $2. That column is in: $3. Join through the tables between them, using the FK columns of the schema.'],[/^(\w+) tablosu zaten var/,'Table $1 already exists. Delete its CREATE TABLE statement and keep the rest.'],[/^(\w+) şu tablolarda var: ([\w, ]+)\. Kod (\w+)/,'Column $1 exists in these tables: $2. The code updates $3. Read the question again and update the table that the question means.'],[/olmayan hata numarası var: ([-\d, ]+)/,'These error numbers were copied from an example and are not in the question. Delete each IF check that raises them completely: $1'],[/^(\w+) birden fazla tabloda/,'Column $1 exists in more than one joined table. Write it with a table alias everywhere in that query.'],[/^(\w+) hiç RAISE edilmiyor/,'Exception $1 is never raised. Raise the error where the problem is detected: a missing row of SELECT INTO goes to WHEN NO_DATA_FOUND THEN RAISE_APPLICATION_ERROR(number, text). Remove $1.'],[/^İki ayrı SELECT INTO/,'Two SELECT INTO statements share one NO_DATA_FOUND handler, so the right error number is never chosen. Give each SELECT INTO its own nested block: BEGIN SELECT ... INTO ...; EXCEPTION WHEN NO_DATA_FOUND THEN RAISE_APPLICATION_ERROR(number, text); END; and remove the shared handler.'],[/büyük ihtimalle TRIGGER/,'This must work by itself on every change, so write it as a TRIGGER (BEFORE ... FOR EACH ROW with :NEW and RAISE_APPLICATION_ERROR), not as a block.'],[/^Cursor (\w+) kolonunu/,'The loop uses r.$1 but the cursor does not SELECT it. Add $1 with its table alias to the SELECT list of the cursor.'],[/^EXCEPTION’dan önce/,'EXCEPTION is in the middle of the code without a block. End the statement before it with ; and move the EXCEPTION section to the very end of the program, right before the last END, and let the handler do its own RETURN or error.'],[/altındaki SQL%NOTFOUND/,'IF SQL%NOTFOUND after SELECT INTO never runs. Remove it and put each SELECT INTO in its own BEGIN ... EXCEPTION WHEN NO_DATA_FOUND THEN RAISE_APPLICATION_ERROR ... END block.'],[/tanımlı değil/,'A bind variable (:name) is not declared. Give the cursor a parameter instead.'],[/soruda olmayan sayı var: ([\d., ]+)/,'These numbers were copied from an example and are not in the question, remove those conditions: $1'],[/Soruda geçen ([\d., ]+) kodda yok/,'These numbers of the question are missing in the code: $1'],[/kodda RAISE yok/,'The question wants an error, but the code never raises one.'],[/PUT_LINE yok/,'The question wants printed output, but nothing is printed.'],[/Soru (\w+) kolonunu/,'The question wants column $1 to be changed, but there is no UPDATE.'],[/isim kodda yok: (.+)/,'Use this name from the question: $1'],[/PUT_LINE içinde SELECT/,'A SELECT inside PUT_LINE is not allowed. JOIN in the cursor query.'],[/^(\w+) tablosunda (\w+) kolonu yok/,'Table $1 has no column $2.'],[/^(\w+) tablosu veritabanında yok/,'Table $1 does not exist, create it first.'],[/FOR EACH ROW/,':OLD and :NEW need FOR EACH ROW.'],[/COMMIT ya da/,'No COMMIT or ROLLBACK in a trigger.'],[/boşsa NO_DATA_FOUND/,'A cursor FOR loop never raises NO_DATA_FOUND, use a counter.'],[/boyut yazılmaz/,'Parameter and RETURN types have no size.']];
+const HINT=[[/^Metin çift tırnakla yazılmış: ("[^"]*")/,'Text needs single quotes, not double quotes. Change $1.'],[/^= NULL/,'A comparison with = NULL is never true. Write IS NULL or IS NOT NULL.'],[/^Package başlığındaki ([\w, ]+) gövdede/,'The package specification declares $1, but the package body has no subprogram with that name. Rename the subprogram in the body so that both names are the same.'],[/^Tırnak kapanmamış: (.*)/,'A string has no closing quote in this line: $1'],[/^END (\w+) sonunda/,'A semicolon is missing: write END $1;'],[/^EXIT WHEN (\S+)%NOTFOUND/,'EXIT WHEN $1%NOTFOUND stands before FETCH, so the last row is processed twice. Move it to the line right AFTER the FETCH.'],[/^WHEN OTHERS en sonda/,'WHEN OTHERS is not the last handler. Move it below all other WHEN handlers, right before END.'],[/^(\S+) değer alırken/,'The assignment to $1 uses =. Write :='],[/^WHILE döngüsünde (\w+)/,'The WHILE loop never ends because $1 never changes. Add $1 := $1 + 1; as the last statement of the loop.'],[/^Function’ın BEGIN/,'The function has no RETURN statement in its body. Add RETURN of the calculated variable as the last statement before EXCEPTION or END.'],[/^Function başlığında/,'The function header is not complete. It is: CREATE OR REPLACE FUNCTION name (parameters) RETURN datatype IS'],[/^Blok içinde SELECT/,'A SELECT inside a block has no INTO. Declare a variable for each column and write SELECT ... INTO ... FROM.'],[/^PUT_LINE satırının/,'A semicolon is missing after DBMS_OUTPUT.PUT_LINE(...).'],[/^Trigger içinde COMMIT/,'COMMIT and ROLLBACK are not allowed in a trigger. Remove them.'],[/^:OLD ve :NEW için/,':OLD and :NEW need FOR EACH ROW. Write it after the ON table line.'],[/^Parametre tipine/,'A parameter type has no size. Write NUMBER or VARCHAR2 without parentheses.'],[/^RETURN tipine/,'The RETURN type has no size. Write NUMBER or VARCHAR2 without parentheses.'],[/^(\w+) tablosunda (\w+) kolonu yok/,'The table $1 has no column $2. Use the correct column of the list.'],[/^IF EXISTS/,'PL/SQL has no IF EXISTS (SELECT ...) and no IF NOT EXISTS (SELECT ...). Declare v_count NUMBER, write SELECT COUNT(*) INTO v_count FROM ... WHERE ...; and then IF v_count = 0 THEN.'],[/^ELSEIF değil/,'PL/SQL has no ELSEIF and no ELSE IF. Write ELSIF.'],[/^LOOP ve END LOOP/,'The number of LOOP and END LOOP; is not equal. Close every loop with END LOOP;'],[/^IF ve END IF/,'The number of IF and END IF; is not equal. Close every IF with END IF; and write ELSIF for more conditions.'],[/^AFTER trigger :NEW/,'An AFTER trigger cannot change :NEW. Make it a BEFORE trigger.'],[/^FETCH yapmadan/,'%NOTFOUND is tested before the first FETCH. Write FETCH first, then EXIT WHEN cursor%NOTFOUND.'],[/^(\w+) sayacının başlangıç/,'The counter $1 is declared without a start value, so $1 + 1 stays NULL. Declare it with := 0.'],...DIRS.map(d=>[new RegExp('^Direktifin tam uygulanmamış: '+d.tr),d.en]),[/^(\w+) dizisinin anahtarı/,'The keys of the collection $1 are not 1, 2, 3, so a loop from 1 to COUNT fails with NO_DATA_FOUND. '+DIRS[0].en],[/^([\w, ]+) SELECT INTO ile alınıyor/,'These variables are filled by SELECT INTO but never used: $1. If the question asks to print them, add DBMS_OUTPUT.PUT_LINE for them right after the SELECT.'],[/^Soru (\w+) istiyor, bu kod/,'The question asks for a $1. Rewrite the program as CREATE OR REPLACE $1 with the name and parameters from the question, and use the parameters instead of substitution variables (&).'],[/^(\w+) tablosunda (\w+) kolonu yok\. O kolon şurada: ([\w, ]+)\./,'Table $1 has no column $2. That column is in: $3. Join through the tables between them, using the FK columns of the schema.'],[/^(\w+) tablosu zaten var/,'Table $1 already exists. Delete its CREATE TABLE statement and keep the rest.'],[/^(\w+) şu tablolarda var: ([\w, ]+)\. Kod (\w+)/,'Column $1 exists in these tables: $2. The code updates $3. Read the question again and update the table that the question means.'],[/olmayan hata numarası var: ([-\d, ]+)/,'These error numbers were copied from an example and are not in the question. Delete each IF check that raises them completely: $1'],[/^(\w+) birden fazla tabloda/,'Column $1 exists in more than one joined table. Write it with a table alias everywhere in that query.'],[/^(\w+) hiç RAISE edilmiyor/,'Exception $1 is never raised. Raise the error where the problem is detected: a missing row of SELECT INTO goes to WHEN NO_DATA_FOUND THEN RAISE_APPLICATION_ERROR(number, text). Remove $1.'],[/^İki ayrı SELECT INTO/,'Two SELECT INTO statements share one NO_DATA_FOUND handler, so the right error number is never chosen. Give each SELECT INTO its own nested block: BEGIN SELECT ... INTO ...; EXCEPTION WHEN NO_DATA_FOUND THEN RAISE_APPLICATION_ERROR(number, text); END; and remove the shared handler.'],[/büyük ihtimalle TRIGGER/,'This must work by itself on every change, so write it as a TRIGGER (BEFORE ... FOR EACH ROW with :NEW and RAISE_APPLICATION_ERROR), not as a block.'],[/^Cursor (\w+) kolonunu/,'The loop uses r.$1 but the cursor does not SELECT it. Add $1 with its table alias to the SELECT list of the cursor.'],[/^EXCEPTION’dan önce/,'EXCEPTION is in the middle of the code without a block. End the statement before it with ; and move the EXCEPTION section to the very end of the program, right before the last END, and let the handler do its own RETURN or error.'],[/altındaki SQL%NOTFOUND/,'IF SQL%NOTFOUND after SELECT INTO never runs. Remove it and put each SELECT INTO in its own BEGIN ... EXCEPTION WHEN NO_DATA_FOUND THEN RAISE_APPLICATION_ERROR ... END block.'],[/tanımlı değil/,'A bind variable (:name) is not declared. Give the cursor a parameter instead.'],[/soruda olmayan sayı var: ([\d., ]+)/,'These numbers were copied from an example and are not in the question, remove those conditions: $1'],[/Soruda geçen ([\d., ]+) kodda yok/,'These numbers of the question are missing in the code: $1'],[/kodda RAISE yok/,'The question wants an error, but the code never raises one.'],[/PUT_LINE yok/,'The question wants printed output, but nothing is printed.'],[/Soru (\w+) kolonunu/,'The question wants column $1 to be changed, but there is no UPDATE.'],[/isim kodda yok: (.+)/,'Use this name from the question: $1'],[/PUT_LINE içinde SELECT/,'A SELECT inside PUT_LINE is not allowed. JOIN in the cursor query.'],[/^(\w+) tablosunda (\w+) kolonu yok/,'Table $1 has no column $2.'],[/^(\w+) tablosu veritabanında yok/,'Table $1 does not exist, create it first.'],[/FOR EACH ROW/,':OLD and :NEW need FOR EACH ROW.'],[/COMMIT ya da/,'No COMMIT or ROLLBACK in a trigger.'],[/boşsa NO_DATA_FOUND/,'A cursor FOR loop never raises NO_DATA_FOUND, use a counter.'],[/boyut yazılmaz/,'Parameter and RETURN types have no size.']];
 // kullanıcıya soru olan uyarı, modele hata diye gitmez: doğru tabloyu yanlışa çeviriyordu
 const INFO=/şu tablolarda var/;
 const hint=w=>w.filter(x=>!INFO.test(x)).map(x=>{for(const[r,e]of HINT){const m=x.match(r);if(m)return'- '+e.replace(/\$(\d)/g,(_,i)=>m[i])}return''}).filter(Boolean).join('\n')||'- Read the code line by line and correct what breaks PL/SQL rules.';
 const defBody=(cards,q)=>({messages:[{role:'system',content:'You answer PL/SQL theory exam questions. Answer in simple correct English in 2 to 4 sentences, then one line starting with "Example:". Base the answer on the NOTES when they cover it. If the notes do not cover it, use what you know about Oracle PL/SQL.'},{role:'user',content:'NOTES:\n'+cards.map(c=>c.en+': '+c.def).join('\n')+'\n\nQUESTION: '+q}],temperature:0,max_tokens:220,id_slot:1,cache_prompt:true,stream:true});
+// öğrencinin kendi kodu: sadece yanlış satırlar düzelir, yeni özellik eklenmez
+const REPAIR_SYS=s=>`You correct Oracle PL/SQL and SQL code that a student wrote by hand. These are the tables of the database:
+${schemaText(s)}
+
+Rules:
+- Correct everything that stops the code from compiling or running: missing ; or quotes or commas or parentheses, = instead of := in an assignment, misspelled keywords, ELSEIF instead of ELSIF, missing THEN, LOOP, END IF, END LOOP or END, a variable that is not declared, a SELECT without INTO inside a block, a wrong table or column name, a wrong order of the parts.
+- Correct what breaks PL/SQL rules: a counter without := 0, EXIT WHEN %NOTFOUND before FETCH, a cursor that is not opened or closed, a loop that never ends, :NEW or :OLD without FOR EACH ROW, :NEW changed in an AFTER trigger, COMMIT in a trigger, a size in a parameter type, a function without RETURN, WHEN OTHERS that is not the last handler, EXCEPTION that is not at the end of the block, = NULL instead of IS NULL.
+- Change ONLY the wrong lines. Keep all other lines exactly as they are: names, order, values, printed text, comments and layout. Do not add new features, checks, handlers or comments. Do not make the code shorter or nicer.
+- A table that is not in the list may exist somewhere else: keep its name, unless it is clearly a misspelled table of the list.
+- If the code has no mistake, write it again without any change.
+- End each PL/SQL unit with / on its own line.
+- Output only one sql code block with the whole code. No explanation, no REQUIREMENTS list, no --#TEST line.`;
+const enErr=t=>{const L=(t||'').split('\n').filter(l=>l.trim()&&!/[çğıöşüÇĞİÖŞÜ]/.test(l)),c=[...new Set([...(t||'').matchAll(/\b(ORA|PLS)-?0*(\d+)/gi)].map(m=>m[1].toUpperCase()+'-'+m[2].padStart(5,'0')))];return[...L,...ERR.filter(e=>c.includes(e.code)).map(e=>e.code+' means: '+e.en)].join('\n').slice(0,900)};
+const repairBody=(s,code,err)=>{const w=lint(code,s),h=w.length?hint(w):'',e=enErr(err),c=enOnly(code);return{messages:[{role:'system',content:REPAIR_SYS(s)},{role:'user',content:`The student wrote this code:\n\`\`\`sql\n${c}\n\`\`\`\n\n`+(e?`Oracle gives this error:\n${e}\n\n`:'')+(h?`These mistakes are already known, there can be more:\n${h}\n\n`:'')+'Read the code line by line and correct it. Output the whole corrected code.'}],temperature:0,max_tokens:Math.min(2700,Math.ceil(c.length/2.3)+350),id_slot:1,cache_prompt:true,stream:true}};
+// iki kodu satır satır karşılaştırır; modele gitmeyen Türkçe yorumları yerine koyar
+function diffCode(a,b){
+  const key=l=>l.split(/('(?:[^']|'')*')/).map((p,i)=>i%2?p:p.toUpperCase().replace(/\s+/g,' ').replace(/ ?([^\w' ]) ?/g,'$1')).join('').trim();
+  const A=[];let note=[];for(const l of plain(a).split('\n')){if(!l.trim())continue;const e=enOnly(l);if(!e.trim()){note.push(l.trim());continue}A.push({t:e.trimEnd(),tail:l.slice(e.length).trimEnd(),note,k:key(e)});note=[]}
+  const B=b.split('\n').map(t=>({t:t.trimEnd(),k:key(t)})),X=B.filter(l=>l.k),n=A.length,m=X.length,T=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=A[i].k===X[j].k?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const o=[];let i=0,j=0;const pad=t=>t.match(/^\s*/)[0],notes=(x,p)=>x.note.forEach(c=>o.push({t:p+c}));
+  for(const l of B){if(!l.k){o.push({t:''});continue}
+    while(i<n&&A[i].k!==l.k&&T[i+1][j]>=T[i][j+1]){notes(A[i],pad(l.t));o.push({t:A[i].t,d:'old'});i++}
+    if(i<n&&A[i].k===l.k){notes(A[i],pad(l.t));o.push({t:l.t+A[i].tail});i++}else o.push({t:l.t,d:'new'});j++}
+  for(;i<n;i++){notes(A[i],pad(A[i].t));o.push({t:A[i].t,d:'old'})}
+  note.forEach(t=>o.push({t}));while(o[0]&&!o[0].t)o.shift();return o;
+}
 const reqs=t=>[...t.matchAll(/^\s*\d+[.)]\s*(.+)$/gm)].map(m=>m[1].replace(/\*\*/g,'').trim());
 // düz SQL'den sonraki / komutu ikinci kez çalıştırır, at
 const noSlash=c=>{let u=false;return c.split('\n').filter(l=>{const x=l.trim();if(/^(DECLARE|BEGIN|<<|CREATE\s+(OR\s+REPLACE\s+)?(EDITIONABLE\s+)?(PROCEDURE|FUNCTION|PACKAGE|TRIGGER|TYPE)\b)/i.test(x))u=true;if(x!=='/')return true;const k=u;u=false;return k}).join('\n').trimEnd()};
@@ -350,7 +384,10 @@ const creature=(k,s=64)=>{const[,d,x,y]=SHAPE[k];return `<svg width="${s}" heigh
 
 // Kocaayak: dil modelinin yüzü
 const bigfoot=(s=30)=>`<svg class="bf" width="${s}" height="${s}" viewBox="0 0 90 90" aria-hidden="true"><path d="M45,3 Q31,3 23,18 Q14,32 14,46 L6,57 L14,58 L7,72 L18,69 L17,84 L29,77 L35,88 L45,80 L55,88 L61,77 L73,84 L72,69 L83,72 L76,58 L84,57 L76,46 Q76,32 67,18 Q59,3 45,3 Z" fill="#A9714B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M38,11 L41,20 M45,9 V20 M52,11 L49,20" stroke="#7A4A2B" stroke-width="3" stroke-linecap="round"/><path d="M21,41 Q22,31 45,31 Q68,31 69,41 Q71,58 61,66 Q45,74 29,66 Q19,58 21,41 Z" fill="#EDBE92" stroke="${INK}" stroke-width="3"/>${eyes('calm',50,'x="18" y="26"')}<path d="M16,31 Q30,23 45,30 Q60,23 74,31" fill="none" stroke="#7A4A2B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M36,56 Q45,47 54,56 Q45,60 36,56 Z" fill="#7A4A2B" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M33,64 Q45,69 57,64" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M50,66 l1,-5 4,4 Z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-const face=(b,t,s=30)=>{b.classList.add('bfb');b.innerHTML=bigfoot(s)+'<span></span>';b.lastChild.textContent=t};
+const wrench=(s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+// düğmede sadece logo, ne yaptığı aria-label ve title'da
+const face=(b,label,s=30,text='',wr=false)=>{b.classList.add('bfb');b.setAttribute('aria-label',label);b.title=label;b.innerHTML=bigfoot(s)+(wr?wrench(s*.75):'')+(text?'<span></span>':'');if(text)b.lastChild.textContent=text};
+const LLM={ready:'Hazır',loading:'Uyanıyor',off:'Kapalı'};
 
 // ---------- kodu iç içe bloklara ayır ----------
 function parseCode(src){
@@ -401,6 +438,24 @@ function flat(nodes){const o=[];const w=x=>{if(x.k==='line'){o.push(x.t);return}
 const same=(a,b)=>a.replace(/\s+/g,'')===b.replace(/\s+/g,'');
 
 // ---------- tuzak kontrolü ----------
+// kesin yazım kuralları: 7B bunları gözden kaçırabiliyor, sayfa kendisi bulur
+function rules(c,U){
+  const w=[],q=c.replace(/\b(?:n?q)'([\[({<!|~])[\s\S]*?[\])}>!|~]'/gi,"''").split('\n');let open=false;
+  for(const l of q){const n=(l.match(/'/g)||[]).length;if(n%2){if(open){open=false;continue}const rest=q.slice(q.indexOf(l)+1).join('\n'),close=/^[^\n]*(\n[^'\n]*){0,6}'/.test('\n'+rest);if(!close||/;\s*$/.test(l)){w.push('Tırnak kapanmamış: '+l.trim().slice(0,60));break}open=true}}
+  const e=U.match(/\bEND\s+(LOOP|IF|CASE)\b(?!\s*\w*\s*;)/);if(e)w.push('END '+e[1]+' sonunda ; yok.');
+  const f=U.match(/\bLOOP\s+EXIT\s+WHEN\s+(\w+)%NOTFOUND\s*;\s*FETCH\b/);if(f)w.push('EXIT WHEN '+f[1].toLowerCase()+'%NOTFOUND, FETCH’ten önce yazılmış. Önce FETCH, hemen altına EXIT WHEN.');
+  if(/\bWHEN\s+OTHERS\s+THEN\b(?:(?!\b(?:END|BEGIN|CASE)\b)[\s\S])*?\bWHEN\s+\w+(?:\s+OR\s+\w+)*\s+THEN\b/.test(U))w.push('WHEN OTHERS en sonda değil, diğer WHEN’lerin altına taşı.');
+  const a=U.match(/(?:;|\bBEGIN|\bTHEN|\bELSE|\bLOOP)\s*\n\s*(:?[A-Z][\w.]*)\s*=\s*[^;=]*;/);if(a&&!/\b(SET|WHERE|AND|ON|UPDATE|MERGE)\b/.test(a[0]))w.push(a[1].toLowerCase()+' değer alırken = yazılmış, := olacak.');
+  for(const m of U.matchAll(/\bWHILE\s+(\w+)\s*[<>][^;]*?\bLOOP\b([\s\S]*?)\bEND\s+LOOP\b/g))if(!new RegExp('\\b'+m[1]+'\\s*:=|\\bEXIT\\b|\\bRETURN\\b|\\bINTO\\b[^;]*\\b'+m[1]+'\\b|[(,]\\s*'+m[1]+'\\s*[,)]').test(m[2])){w.push('WHILE döngüsünde '+m[1].toLowerCase()+' hiç değişmiyor, döngü bitmez.');break}
+  const dq=c.replace(/'[^']*'/g,"''").match(/(?:\bVALUES\s*\([^;]*?|\bPUT_LINE\s*\([^;]*?|(?:=|\|\||\bLIKE)\s*)("[^"\n]*")/i);if(dq)w.push('Metin çift tırnakla yazılmış: '+dq[1]+'. Tek tırnak kullan.');
+  if(/(?:\b(?:IF|ELSIF|WHEN|WHERE|AND|OR)\s+)[:\w.]+\s*(?:=|<>|!=)\s*NULL\b/.test(U))w.push('= NULL hiçbir zaman doğru olmaz, IS NULL yaz.');
+  for(const m of U.matchAll(/\bPACKAGE\s+(?!BODY\b)(\w+)\s+(?:IS|AS)\b([\s\S]*?)\n\s*\/\s*(?=\n|$)/g)){const b=U.match(new RegExp('\\bPACKAGE\\s+BODY\\s+'+m[1]+'\\b([\\s\\S]*)'));if(!b)continue;const no=[...m[2].matchAll(/\b(?:PROCEDURE|FUNCTION)\s+(\w+)/g)].map(x=>x[1]).filter(x=>!new RegExp('\\b(PROCEDURE|FUNCTION)\\s+'+x+'\\b').test(b[1]));if(no.length)w.push('Package başlığındaki '+no.join(', ').toLowerCase()+' gövdede yok. İki yerde isim aynı olmalı.')}
+  for(const t of U.split(/\n\s*\/\s*(?:\n|$)/)){
+    if(/^\s*CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\b/.test(t)&&/\bBEGIN\b/.test(t)&&!/\b(PIPELINED|AGGREGATE|LANGUAGE)\b/.test(t)){const b=t.slice(t.search(/\bBEGIN\b/));if(!/\bRETURN\b/.test(b.split(/\bEXCEPTION\s+WHEN\b/)[0]))w.push('Function’ın BEGIN kısmında RETURN yok.');if(!/\bRETURN\s+[\w.%]+(?:\s*\([^)]*\))?[\s\w]*?\b(IS|AS)\b/.test(t))w.push('Function başlığında RETURN tipi ya da IS yok.')}
+    if(/^\s*(DECLARE|BEGIN|CREATE\s+(?:OR\s+REPLACE\s+)?(PROCEDURE|FUNCTION|TRIGGER))\b/.test(t)&&/\bBEGIN\b/.test(t)){const b=t.slice(t.search(/\bBEGIN\b/));
+      for(const m of b.matchAll(/(?:;|\bBEGIN|\bTHEN|\bELSE|\bLOOP)\s*(SELECT\b[^;]*);/g))if(!/\bINTO\b/.test(m[1])){w.push('Blok içinde SELECT var ama INTO yok.');break}
+      const p=b.match(/PUT_LINE\s*\([^;]*?\)\s*\n\s*(END|EXCEPTION|IF|FOR|UPDATE|INSERT|DELETE|SELECT|DBMS_OUTPUT|CLOSE|EXIT|RETURN|\w+\s*:=)/);if(p&&!/;/.test(p[0]))w.push('PUT_LINE satırının sonunda ; yok.')}}
+  return w}
 function lint(code,schema){
   const w=[],c=plain(code).replace(/--.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,''),ns=c.replace(/'[^']*'/g,"''"),U=ns.toUpperCase();const cnt=r=>(U.match(r)||[]).length;
   if(!U.trim())return w;
@@ -426,6 +481,7 @@ function lint(code,schema){
   if(/\b(IN|OUT)\s+(VARCHAR2|NUMBER|CHAR)\s*\(/.test(U))w.push('Parametre tipine boyut yazılmaz.');
   if(/\bRETURN\s+(VARCHAR2|NUMBER)\s*\(\d+[^;]*?\b(IS|AS)\b/.test(U))w.push('RETURN tipine boyut yazılmaz.');
   for(const m of U.matchAll(/\b(\w+)\s+EXCEPTION\s*;/g)){const p=U.match(new RegExp('EXCEPTION_INIT\\s*\\(\\s*'+m[1]+'\\s*,\\s*-\\s*(\\d+)'));if(new RegExp('\\bRAISE\\s+(\\w+\\.)?'+m[1]+'\\b').test(U))continue;if(!/\bPACKAGE\b/.test(U)&&(!p||(/^20\d{3}$/.test(p[1])&&!new RegExp('RAISE_APPLICATION_ERROR\\s*\\(\\s*-\\s*'+p[1]).test(U.replace(new RegExp('WHEN\\s+'+m[1]+'\\s+THEN[^;]*;'),'')))))w.push(m[1].toLowerCase()+' hiç RAISE edilmiyor, yakalayan kısım çalışmaz.')}
+  w.push(...rules(c,U));
   if(schema){const U0=U;{const U=U0.replace(/\bEXTRACT\s*\([^()]*?\bFROM\b/g,'EXTRACT(').replace(/(^|;)([\s/]*)(GRANT|REVOKE)\b[^;]*/g,'$1');const T=new Map(schema.tables.map(t=>[t.n,new Set(t.cols.map(x=>x.n))]));
     const made=new Set([...U.matchAll(/CREATE\s+(?:OR\s+REPLACE\s+)?(?:GLOBAL TEMPORARY\s+)?(?:TABLE|VIEW|SYNONYM)\s+(\w+)|\bRENAME\s+\w+\s+TO\s+(\w+)/g)].map(m=>m[1]||m[2]));const curs=new Set([...U.matchAll(/\bCURSOR\s+(\w+)/g),...U.matchAll(/(?:\bWITH|\)\s*,)\s*(\w+)\s*(?:\([^()]*\)\s*)?AS\s*\(/g)].map(m=>m[1]));
     const skip=/^(DUAL|DICT|DICTIONARY|USER_\w+|ALL_\w+|DBA_\w+|TABLE|LATERAL|SET|OF|SELECT)$/;const bad=new Set();
@@ -446,7 +502,7 @@ const findR=makeIndex(R,[[r=>r.kw,3],[r=>r.desc,2],[r=>r.title,2],[r=>r.trap,1]]
 const findD=makeIndex(DEF,[[d=>d.en,4],[d=>d.tr,3],[d=>d.def+' '+d.ip,1]]);
 const findE=makeIndex(ERR,[[e=>e.code,5],[e=>e.en,3],[e=>e.tr+' '+e.fix,1]]);
 const KEY='plsql-cheatsheet-1',blank=()=>({q:'',code:'',test:'',setup:'',title:'',src:'',id:'',trap:'',reqs:[],hits:[],ticks:[],prev:null});
-let S={tab:0,plain:false,schema:null,tabs:[blank(),blank(),blank(),blank()],def:{q:'',ans:''}};
+let S={tab:0,plain:false,schema:null,tabs:[blank(),blank(),blank(),blank()],def:{q:'',ans:''},fix:{code:'',err:'',out:null,note:''}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.tabs)S={...S,...o}}catch{}
 S.tabs.forEach(t=>{const r=t.src==='ok'&&byId[t.id];if(r)Object.assign(t,{code:r.code,test:r.test,setup:r.setup,title:r.title,trap:r.trap})});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -486,19 +542,19 @@ function draw(){
   save();
 }
 function drawHits(){const t=cur(),h=$('#hits');h.replaceChildren();
-  t.hits.forEach((x,i)=>{const r=byId[x.id];if(!r)return;h.append(el('button',{class:'hit','aria-pressed':t.id===r.id,style:'--c:'+TOPIC[r.kind][1],on:{click:()=>loadRecipe(r.id)}},el('span',{class:'dot'}),el('span',{},el('strong',{},r.title),el('small',{},TOPIC[r.kind][0]+(x.by==='qwen'?', Kocaayak bunu seçti':'')))))});
+  t.hits.forEach((x,i)=>{const r=byId[x.id];if(!r)return;h.append(el('button',{class:'hit','aria-pressed':t.id===r.id,style:'--c:'+TOPIC[r.kind][1],on:{click:()=>loadRecipe(r.id)}},el('span',{class:'dot'}),el('span',{},el('strong',{},r.title),el('small',{},TOPIC[r.kind][0])),x.by==='qwen'?el('span',{class:'pick',title:'Soruya en uygun',html:bigfoot(26)}):null))});
   if(t.toDef)h.prepend(el('button',{class:'hit def',on:{click:()=>{S.tab=4;S.def.q=t.q;draw()}}},el('span',{class:'dot'}),el('span',{},el('strong',{},'Bu bir tanım sorusu olabilir'),el('small',{},'Tanım sekmesinde aç'))));
-  $('#adapt').hidden=!t.q.trim()||!t.hits.length;$('#adapt').disabled=llm!=='ready'||!!busy;
-  face($('#adapt'),llm==='ready'?'Kocaayak bu soruya uyarlasın':llm==='loading'?'Kocaayak uyanıyor':'Kocaayak kapalı',36);
+  $('#adapt').disabled=llm!=='ready'||!!busy||!t.q.trim()||!t.hits.length;
+  face($('#adapt'),llm==='ready'?'Kodu bu soruya uyarla':LLM[llm],42);
 }
 function drawCode(){const t=cur(),has=!!t.code.trim();
   $('#empty').hidden=has;$('#sheet').hidden=!has;$('#steps').replaceChildren();if(!has)return;
-  $('#ttl').textContent=t.title;const bd=$('#badge');bd.className='badge '+t.src;bd.textContent={ok:'Oracle’da denendi',ai:'Kocaayak yazdı, çalıştırıp kontrol et',me:'Sen değiştirdin'}[t.src]||'';
+  $('#ttl').textContent=t.title;const bd=$('#badge');bd.className='badge '+t.src;bd.textContent={ok:'Oracle’da denendi',ai:'Çalıştırıp kontrol et',me:'Sen değiştirdin'}[t.src]||'';if(t.src==='ai')bd.insertAdjacentHTML('afterbegin',bigfoot(20));
   $('#undo').hidden=!t.prev;$('#mode').textContent=S.plain?'Blokları göster':'Kodu düzenle';
   const all=(t.setup?t.setup+'\n':'')+t.code;
   drawFull(t.id||t.base);const wr=[...unmet(t.told,all),...lint(all,schema()),...(t.src==='ok'?[]:coverage(t.q,all,schema()))];$('#trap').hidden=!t.trap;$('#trap span').textContent=t.trap;
   {const o=schema().live?overwrites(all,schema()):[];$('#over').hidden=!o.length;$('#over span').textContent=o.join(', ')+' veritabanında zaten var. Çalıştırırsan eskisi gider. Eskisi lazımsa kodda ismi değiştir.'}$('#warn').hidden=!wr.length;$('#fixwarn').hidden=llm!=='ready'||wr.every(x=>INFO.test(x));$('#fixwarn').onclick=()=>generate(()=>fixBody(schema(),all,hint(wr),t.q),'Düzeltilmiş hali',t.trap);$('#warn ul').replaceChildren(...wr.map(w=>el('li',{},w)));
-  $('#tell').hidden=false;$('#say').disabled=$('#saygo').disabled=llm!=='ready'||!!busy;face($('#saygo'),llm==='ready'?'Değiştir':llm==='loading'?'Kocaayak uyanıyor':'Kocaayak kapalı',30);
+  $('#tell').hidden=false;$('#say').disabled=$('#saygo').disabled=llm!=='ready'||!!busy;face($('#saygo'),llm==='ready'?'Değiştir':LLM[llm],30);
   $('#sayq').replaceChildren(...(llm==='ready'&&!busy?suggest(t.code,t.told):[]).map(d=>el('button',{type:'button',class:'btn',on:{click:()=>tell(d.tr)}},d.tr)));$('#sayh').hidden=!$('#sayq').children.length;$('#told').textContent=(t.told||[]).length?'Söylediklerin: '+t.told.join(' · '):'';
   $('#reqs').hidden=!(t.reqs&&t.reqs.length);$('#reqs ol').replaceChildren(...(t.reqs||[]).map(x=>el('li',{},x)));
   const m=blocks(t.code),c=$('#code');c.replaceChildren();
@@ -526,44 +582,64 @@ async function ask(){
   const tab=S.tab,t=S.tabs[tab];t.q=q;t.toDef=/^(what|explain|define|describe|compare|list the|why)\b/i.test(q)&&!/\b(write|create|display|print)\b/i.test(q);
   t.hits=[...new Set([...phrase(q),...findR(q).map(x=>x.it.id)])].slice(0,3).map(id=>({id}));if(t.hits[0])loadRecipe(t.hits[0].id);else draw();
   if(llm!=='ready'){if(!t.hits.length)say('Eşleşme yok. Harita’dan ya da konulardan seç.');return}
-  const picked=t.id;status('Kocaayak soruyu okuyor');const ac=busy=new AbortController();
+  const picked=t.id;status('Soru okunuyor',1);const ac=busy=new AbortController();
   try{const j=await(await api('/api/llm',routeBody(R,q),{signal:ac.signal})).json();const a=JSON.parse(j.choices[0].message.content);
     const ids=boost(q,[a.best,a.second].filter(x=>byId[x])).slice(0,2);t.toDef=t.toDef||a.best==='definition';
     t.hits=[...new Map([...ids.map(id=>({id,by:'qwen'})),...t.hits].reverse().map(h=>[h.id,h])).values()].reverse().sort((x,y)=>(ids.indexOf(x.id)+9)%9-(ids.indexOf(y.id)+9)%9).slice(0,4);
     if(ids[0]&&a.best!=='definition'&&t.id===picked&&t.src==='ok'&&ids[0]!==picked)loadRecipe(ids[0],tab)
-  }catch(e){if(e.name!=='AbortError')say('Kocaayak cevap vermedi, kelime araması gösteriliyor')}
+  }catch(e){if(e.name!=='AbortError')say('Cevap gelmedi, kelime araması gösteriliyor')}
   finally{if(busy===ac){busy=null;status()}if(S.tab===tab)draw();else save()}
 }
-async function stream(body,onText,ac){const r=await api('/api/llm',body,{signal:ac.signal});if(!r.ok)throw Error('Kocaayak hata verdi');const rd=r.body.getReader(),dc=new TextDecoder();let buf='',out='';
-  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();for(const l of L){if(!l.startsWith('data: ')||l.includes('[DONE]'))continue;try{const d=JSON.parse(l.slice(6)).choices[0].delta.content;if(d){out+=d;onText(out)}}catch{}}}return out}
+async function stream(body,onText,ac){const r=await api('/api/llm',body,{signal:ac.signal});if(!r.ok)throw Error('Model hata verdi');const rd=r.body.getReader(),dc=new TextDecoder();let buf='',out='';
+  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();for(const l of L){if(!l.startsWith('data: ')||l.includes('[DONE]'))continue;try{const d=JSON.parse(l.slice(6)).choices[0].delta.content;if(d){out+=d;onText(out)}if(JSON.parse(l.slice(6)).choices[0].finish_reason==='length')ac.cut=true}catch{}}}return out}
 async function generate(make,title,trap,ask){
-  if(llm!=='ready'){say('Kocaayak kapalı');return}if(busy)busy.abort();const tab=S.tab,t=S.tabs[tab],ac=busy=new AbortController(),old=snap(t);status('Şemaya bakılıyor');draw();
-  await refreshSchema(true);let last=0;status('Kocaayak yazıyor');
+  if(llm!=='ready'){say('Şu an kapalı');return}if(busy)busy.abort();const tab=S.tab,t=S.tabs[tab],ac=busy=new AbortController(),old=snap(t);status('Şemaya bakılıyor');draw();
+  await refreshSchema(true);let last=0;status('Yazıyor',1);
   try{const out=await stream(make(),x=>{if(Date.now()-last<250||S.tab!==tab)return;last=Date.now();const c=cleanLLM(x);$('#empty').hidden=true;$('#sheet').hidden=false;$('#ttl').textContent=title;$('#badge').className='badge ai';$('#badge').textContent='Yazılıyor';$('#reqs').hidden=!c.reqs.length;$('#reqs ol').replaceChildren(...c.reqs.map(x=>el('li',{},x)));$('#code').replaceChildren(...(c.code?blocks(c.code).els:[]));$('#tell').hidden=$('#setup').hidden=$('#test').hidden=$('#warn').hidden=$('#over').hidden=true},ac);
-    const c=cleanLLM(out);if(!c.code.trim())throw Error('boş');c.code=autoMark(c.code);Object.assign(t,{...c,setup:'',title,src:'ai',base:t.id||t.base,id:'',trap:trap||'',ticks:[],prev:old},ask?{setup:old.setup,reqs:old.reqs,test:c.test||old.test,told:[...old.told,ask]}:ask===''?{told:[]}:{});S.plain=false;if(ask&&upCode(c.code).replace(/\s+/g,'')===upCode(old.code).replace(/\s+/g,''))setTimeout(()=>say('Kocaayak kodu değiştirmedi. Daha açık yaz, örneğin hangi döngü ya da hangi satır.'),50);
-  }catch(e){if(e.name!=='AbortError')say('Kocaayak yazamadı, önceki kod duruyor')}
+    const c=cleanLLM(out);if(!c.code.trim())throw Error('boş');c.code=autoMark(c.code);Object.assign(t,{...c,setup:'',title,src:'ai',base:t.id||t.base,id:'',trap:trap||'',ticks:[],prev:old},ask?{setup:old.setup,reqs:old.reqs,test:c.test||old.test,told:[...old.told,ask]}:ask===''?{told:[]}:{});S.plain=false;if(ask&&upCode(c.code).replace(/\s+/g,'')===upCode(old.code).replace(/\s+/g,''))setTimeout(()=>say('Kod değişmedi. Daha açık yaz, örneğin hangi döngü ya da hangi satır.'),50);
+  }catch(e){if(e.name!=='AbortError')say('Yazılamadı, önceki kod duruyor')}
   finally{if(busy===ac){busy=null;status()}if(S.tab===tab)draw();else save()}
 }
 const adapt=()=>{const t=cur(),ids=[t.id,...t.hits.map(h=>h.id)].filter((x,i,a)=>byId[x]&&a.indexOf(x)===i).slice(0,2);if(!ids.length)return;generate(()=>genBody(schema(),ids.map(i=>byId[i]),t.q),'Senin sorun için','','')};
+// --- kodumu düzelt: soruların kodlarına dokunmaz ---
+let fixing=null;
+const fixed=()=>(S.fix.out||[]).filter(l=>l.d!=='old').map(l=>l.t).join('\n');
+function drawRepair(){const F=S.fix,o=F.out;if($('#rpin').value!==F.code)$('#rpin').value=F.code;if($('#rperr').value!==F.err)$('#rperr').value=F.err;repairBtn();if(fixing)return;
+  $('#rpcopy').hidden=!o;$('#rpnote').textContent=F.note||'';$('#rpout').replaceChildren(...(o||[]).map(l=>el('pre',{class:l.d||'',html:hl(l.t)||' '})));
+  const w=o?lint(fixed(),schema()):[];$('#rpwarn').hidden=!w.length;$('#rpwarn ul').replaceChildren(...w.map(x=>el('li',{},x)))}
+function repairBtn(){const b=$('#rpgo');face(b,fixing?'Durdur':llm==='ready'?'Düzelt':LLM[llm],38,fixing?'Durdur':'',!fixing);b.classList.toggle('run',!!fixing);b.disabled=!fixing&&(llm!=='ready'||!S.fix.code.trim())}
+async function repair(){
+  if(fixing){fixing.abort();return}const F=S.fix,src=F.code;if(llm!=='ready'||!src.trim())return;
+  if(src.length>6500){F.out=null;F.note='Kod çok uzun. Bir seferde tek program yapıştır.';drawRepair();return}
+  if(busy)busy.abort();const ac=busy=fixing=new AbortController();F.out=null;F.note='';$('#rpout').replaceChildren();$('#rpwarn').hidden=$('#rpcopy').hidden=true;$('#rpnote').textContent='';repairBtn();status('Kodun düzeltiliyor',1);await refreshSchema(true);let last=0;
+  try{const out=await stream(repairBody(schema(),src,F.err),x=>{if(Date.now()-last<200)return;last=Date.now();$('#rpout').replaceChildren(el('pre',{html:hl(cleanLLM(x).code)}))},ac);
+    const c=cleanLLM(out),low=src.toLowerCase().replace(/\s+/g,'');if(!c.code.trim())throw Error('boş');
+    // model deneme kodunu ayırdıysa, sadece öğrencinin kodunda varsa kalır
+    const own=c.test&&c.test.split('\n').some(l=>/\w\s*[(;]/.test(l)&&!/^\s*(BEGIN|END|DECLARE|NULL)\b/i.test(l)&&low.includes(l.toLowerCase().replace(/\s+/g,'')));
+    F.out=diffCode(src,c.code+(own?'\n\n'+c.test:''));const n=F.out.filter(l=>l.d==='new').length,m=F.out.filter(l=>l.d==='old').length;
+    F.note=ac.cut?'Kod yarıda kesildi. Daha kısa bir parça yapıştır.':n||m?'Sarı satırlar yeni, üstü çizili olanlar senin eski satırların. Çalıştırıp kontrol et.':'Hiçbir satır değişmedi. Yine de Oracle’da çalıştırıp bak.';
+  }catch(e){F.note=e.name==='AbortError'?'Durduruldu.':'Cevap gelmedi, bir daha dene.'}
+  finally{if(fixing===ac)fixing=null;if(busy===ac){busy=null;status()}save();drawRepair();draw()}
+}
 const tell=x=>{const t=cur(),s=(x||$('#say').value).trim();if(!s||busy||!t.code.trim())return;$('#say').value='';generate(()=>editBody(schema(),t.code,t.test,t.q,t.told||[],s),t.title,t.trap,s)};
-function status(m){const s=$('#busy');s.classList.toggle('bf-on',!!m&&/^Kocaayak/.test(m));s.hidden=!m;s.querySelector('span').textContent=m||''}
+function status(m,bf){const s=$('#busy');s.classList.toggle('bf-on',!!m&&!!bf);s.hidden=!m;s.querySelector('span').textContent=m||''}
 
 // --- Tanım sekmesi ---
 function drawDefs(){const q=S.def.q,L=$('#deflist'),hits=q?findD(q).slice(0,6).map(x=>x.it):[];L.replaceChildren();
   $('#defask').hidden=!q;$('#defask').disabled=llm!=='ready'||!!busy;$('#defans').hidden=!S.def.ans;$('#defans p').textContent=S.def.ans;
   const card=d=>el('article',{class:'card',style:'--c:'+TOPIC[DT[d.topic]][1]},el('h3',{},d.en),el('p',{class:'tr'},d.tr+'. '+d.ip),el('p',{},d.def),el('button',{on:{click:()=>copy(d.en+': '+d.def)}},'İngilizcesini kopyala'));
-  if(q&&!hits.length)L.append(el('p',{class:'none'},'Kartlarda yok. Kocaayak’a sorabilirsin.'));
+  if(q&&!hits.length)L.append(el('p',{class:'none'},'Kartlarda yok. Üstteki düğmeyle sorabilirsin.'));
   if(q)L.append(...hits.map(card));else for(const[k,n]of DTN){L.append(el('h2',{},n),...DEF.filter(d=>d.topic===k).map(card))}
 }
 const DT={temel:'block',cursor:'cursor',record:'record',exception:'exception',procedure:'procedure',function:'function',yonetim:'sql',sql:'sql',package:'package',trigger:'trigger'};
 const DTN=[['temel','Temel'],['cursor','Cursor'],['record','Record ve diziler'],['exception','Exception'],['procedure','Procedure ve parametre'],['function','Function'],['sql','SQL: DDL, DML, sorgular'],['yonetim','Yetki ve Data Dictionary'],['package','Package'],['trigger','Trigger']];
-async function askDef(){if(llm!=='ready'||!S.def.q)return;const ac=busy=new AbortController();status('Kocaayak cevaplıyor');$('#defask').disabled=true;
-  try{await stream(defBody(findD(S.def.q).slice(0,4).map(x=>x.it),S.def.q),x=>{S.def.ans=x;$('#defans').hidden=false;$('#defans p').textContent=x},ac)}catch(e){if(e.name!=='AbortError')say('Kocaayak cevap vermedi')}
+async function askDef(){if(llm!=='ready'||!S.def.q)return;const ac=busy=new AbortController();status('Cevaplıyor',1);$('#defask').disabled=true;
+  try{await stream(defBody(findD(S.def.q).slice(0,4).map(x=>x.it),S.def.q),x=>{S.def.ans=x;$('#defans').hidden=false;$('#defans p').textContent=x},ac)}catch(e){if(e.name!=='AbortError')say('Cevap gelmedi')}
   finally{busy=null;status();save();if(S.tab===4)drawDefs()}}
 
 // --- paneller ---
 let opener=null;
-function open(id){opener=document.activeElement;document.querySelectorAll('dialog[open]').forEach(d=>d.close());({map:drawMap,errors:drawErr,tables:drawTables,lists:drawLists,topics:()=>{}}[id]||(()=>{}))();$('#'+id).showModal()}
+function open(id){opener=document.activeElement;document.querySelectorAll('dialog[open]').forEach(d=>d.close());({map:drawMap,errors:drawErr,tables:drawTables,lists:drawLists,repair:drawRepair,topics:()=>{}}[id]||(()=>{}))();$('#'+id).showModal()}
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 function drawErr(){const v=$('#errq').value.trim();const codes=[...v.matchAll(/\b(ORA|PLS)-?0*(\d+)/gi)].map(m=>m[1].toUpperCase()+'-'+m[2].padStart(5,'0'));
   let L=codes.length?ERR.filter(e=>codes.includes(e.code)):v?findE(v).slice(0,8).map(x=>x.it):ERR;
@@ -577,7 +653,7 @@ function drawLists(){const q=norm($('#listq').value||'').trim(),B=$('#listbody')
   B.replaceChildren(...L.map(l=>el('section',{class:'lst',id:'l-'+l.id,style:'--c:'+TOPIC[l.topic][1]},el('h3',{},l.title),el('div',{},el('table',{},el('thead',{},el('tr',{},l.cols.map(c=>el('th',{},c)))),el('tbody',{},l.rows.map(r=>el('tr',{},r.map((c,i)=>el('td',c.length<12?{style:'white-space:nowrap'}:{},i&&isCode(c)?el('code',{},c):c))))))))));
   if(!L.length)B.append(el('p',{class:'none'},'Bu kelime listelerde yok. Tanım sekmesinde de ara.'));
   $('#listnav').replaceChildren(...L.map(l=>el('button',{style:'--c:'+TOPIC[l.topic][1],on:{click:()=>$('#l-'+l.id).scrollIntoView({block:'start'})}},l.title.replace(/ \(.*/,''))))}
-function drawTables(){const s=schema();$('#dbstate').textContent=s.live?`${s.user} bağlı, ${s.at} itibarıyla okundu. Kocaayak bu tabloları biliyor.`:'Bağlı değil. Şu an standart HR şeması kullanılıyor.';$('#dbre').hidden=!s.live||!srv;$('#dbform').hidden=!srv;$('#dboff').hidden=srv;
+function drawTables(){const s=schema();$('#dbstate').textContent=s.live?`${s.user} bağlı, ${s.at} itibarıyla okundu. Kod yazılırken bu tablolar kullanılıyor.`:'Bağlı değil. Şu an standart HR şeması kullanılıyor.';$('#dbre').hidden=!s.live||!srv;$('#dbform').hidden=!srv;$('#dboff').hidden=srv;
   $('#tablist').replaceChildren(...s.tables.map(t=>el('article',{class:'tb'},el('h3',{},t.n.toLowerCase(),t.view?el('small',{},' view'):null),el('ul',{},t.cols.map(c=>el('li',{},el('span',{class:c.pk?'pk':''},c.n.toLowerCase()),el('span',{class:'ty'},c.t.toLowerCase()+(c.nn&&!c.pk?', zorunlu':'')),c.pk?el('span',{class:'tag'},'anahtar'):null,c.fk?el('span',{class:'tag fk'},c.fk.toLowerCase()):null))))));
   const o=(s.objects||[]).filter(x=>x.type!=='SEQUENCE');$('#objs').replaceChildren(...o.map(x=>el('li',{class:x.ok?'':'bad'},x.n.toLowerCase()+' ',el('small',{},x.type.toLowerCase()+(x.ok?'':', hatalı derlenmiş')))));
 }
@@ -611,14 +687,16 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset
 $('#errq').addEventListener('input',drawErr);$('#listq').addEventListener('input',drawLists);$('#dbform').addEventListener('submit',connect);$('#dbre').onclick=()=>refreshSchema(false);
 $('#fix').onclick=()=>{const t=cur(),err=$('#errq').value.trim();$('#errors').close();generate(()=>fixBody(schema(),(t.setup?t.setup+'\n':'')+t.code,err,t.q),'Düzeltilmiş hali',t.trap)};
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#q').focus();$('#q').select()}});
+$('#rpf').onsubmit=e=>{e.preventDefault();repair()};$('#rpin').addEventListener('input',e=>{S.fix.code=e.target.value;repairBtn();save()});$('#rperr').addEventListener('input',e=>{S.fix.err=e.target.value;save()});
+$('#rpcopy').onclick=async()=>{await copy(fixed());const b=$('#rpcopy');b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kodu kopyala',1500)};
 let warm=false,dbOn=false;
 async function poll(){const was=llm;try{const j=await(await fetch('/api/status',{signal:AbortSignal.timeout(4000)})).json();srv=true;llm=j.llm;if(j.db&&!dbOn&&!(S.schema&&S.schema.live)){const r=await api('/api/db',{});if(r.ok){S.schema=await r.json();save();draw()}}dbOn=j.db}catch{srv=false;llm='off'}
-  const c=$('#qwen');c.className='chip '+llm;c.textContent={ready:'Kocaayak hazır',loading:'Kocaayak uyanıyor',off:'Kocaayak kapalı'}[llm];const d=$('#dbchip'),s=schema();d.className='chip '+(s.live?'ready':'off');d.textContent=s.live?s.user+' şeması':'Standart HR';
-  if(was!==llm){if(S.tab===4)drawDefs();else drawHits()}
+  const c=$('#qwen');c.className='chip '+llm;if(c.title!==LLM[llm]){c.title=LLM[llm];c.innerHTML=bigfoot(24)+`<span class="sr">${LLM[llm]}</span>`}const d=$('#dbchip'),s=schema();d.className='chip '+(s.live?'ready':'off');d.textContent=s.live?s.user+' şeması':'Standart HR';
+  if(was!==llm){if(S.tab===4)drawDefs();else{drawHits();if(!S.plain)drawCode()}if($('#repair').open)repairBtn()}
   if(llm==='ready'&&!warm&&!busy){warm=true;api('/api/llm',{...routeBody(R,'warm up'),max_tokens:1,response_format:undefined}).catch(()=>{})}
   setTimeout(poll,llm==='loading'?1000:8000)}
 $('#parade').innerHTML=['procedure','cursor','package','trigger','function','record','exception','block','sql'].map(k=>creature(k,74)).join('')+bigfoot(82);
-face($('#defask'),'Kocaayak’a sor',36);face($('#fix'),'Kocaayak açık sorudaki kodu düzeltsin',36);face($('#fixwarn'),'Kocaayak düzeltsin',32);$('#bfbusy').innerHTML=bigfoot(38);
+face($('#defask'),'Bu soruyu cevapla',36);face($('#fix'),'Açık sorudaki kodu düzelt',34,'Açık sorudaki kodu düzelt');face($('#fixwarn'),'Bunları düzelt',32,'',true);$('#wrench').innerHTML=wrench(30);$('#wrench').onclick=()=>open('repair');$('#bfbusy').innerHTML=bigfoot(38);
 draw();if(location.protocol!=='file:')poll();
 </script>
 </body>

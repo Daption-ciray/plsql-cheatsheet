@@ -4,8 +4,9 @@
 
 - 180 çözülmüş kod, adım adım bloklar halinde
 - 280 İngilizce tanım, 115 hata kodu, konu listeleri ve metro haritası
-- **Kocaayak:** İngilizce soruyu yapıştır, doğru koda götürsün ve soruya uyarlasın. Kendi bilgisayarında çalışır, soruların dışarı gitmez.
-- **Kocaayak'a söyle:** Çıkan kodu İngilizce talimatla değiştir, örneğin `Use FIRST and NEXT instead of COUNT`. Altında o koda uygun hazır öneriler de çıkar.
+- **Kocaayak (sayfadaki kıllı kafa):** İngilizce soruyu yapıştır, doğru koda götürsün ve soruya uyarlasın. Kendi bilgisayarında çalışır, soruların dışarı gitmez.
+- **İngiliz anahtarı:** Kendi yazdığın kodu yapıştır, varsa Oracle'ın hatasını da ekle. Sadece yanlış satırları düzeltir ve neyi değiştirdiğini işaretler.
+- **Kodda ne değişsin:** Çıkan kodu İngilizce talimatla değiştir, örneğin `Use FIRST and NEXT instead of COUNT`. Altında o koda uygun hazır öneriler de çıkar.
 - İstersen kendi Oracle'ına bağlanır ve tablolarını tanır
 
 ## Ne kurmam lazım?
@@ -83,7 +84,7 @@ Windows:
 py sunucu.py
 ```
 
-Tarayıcıda **http://127.0.0.1:8777** adresine git. Üstte önce "Kocaayak uyanıyor", sonra **"Kocaayak hazır"** yazar. Terminali kapatırsan sunucu da kapanır, bitirmek için `Ctrl+C`.
+Tarayıcıda **http://127.0.0.1:8777** adresine git. Üstteki Kocaayak logosunun yanındaki nokta uyanırken sarı, **hazır olunca yeşil** olur. Terminali kapatırsan sunucu da kapanır, bitirmek için `Ctrl+C`.
 
 macOS'ta `Baslat.command` dosyasına çift tıklamak da aynı işi yapar.
 
@@ -178,7 +179,7 @@ SQL notebook için VS Code'a ya da Antigravity IDE'ye **Oracle SQL Developer** e
 
 | Belirti | Çözüm |
 |---|---|
-| "Kocaayak kapalı" | Terminaldeki "Bulunamadı" satırına bak: ya `llama-server` kurulu değil ya da `model.gguf` yanlış yerde |
+| Kocaayak logosu gri | Terminaldeki "Bulunamadı" satırına bak: ya `llama-server` kurulu değil ya da `model.gguf` yanlış yerde |
 | Kocaayak çok yavaş | RAM dolu. Tarayıcı sekmelerini ve büyük programları kapat |
 | "1521 portunda çalışan Oracle container bulunamadı" | Docker'ı aç, `docker start oracle-26ai` |
 | "Kullanıcı adı ya da şifre yanlış" | `system` değil `hr` şifresini yaz |
